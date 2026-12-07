@@ -1,0 +1,87 @@
+/* VOICE: claro y práctico, como el mostrador de una tienda de cartas
+   IDEA: la etiqueta de precio de una funda — lo que pagas de verdad, a la vista
+   PICTURE: la ventana real de la extensión, enfundada como una carta, con su etiqueta de precio
+   COLOUR and TYPE: azul Mazzo #2B59C3 en campos planos, blanco, verde de ahorro #18794E; Barlow Semi Condensed + sistema
+   LAYOUT: banda azul con título y carta enfundada; tres columnas de uso; franja de dónde funciona; pie con aviso */
+@font-face{font-family:Barlow;src:url(barlow-semi-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-semi-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;
+  --azul:#2B59C3;--azul-h:#1f449c;--verde:#18794E;
+  --bg:light-dark(#ffffff,#10151d);--ink:light-dark(#1F2A37,#E6E9EF);--sub:light-dark(#566174,#A3ADBD);
+  --line:light-dark(#DCE1E8,#2c3544);--panel:light-dark(#F3F5F8,#18202b);--link:light-dark(#2B59C3,#9db4f6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* cabecera */
+.top{background:var(--azul);color:#fff}
+.nav{display:flex;align-items:center;gap:14px;padding-block:18px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 24px Barlow,system-ui,sans-serif}
+.marca img{width:36px;height:36px;border-radius:9px;background:#fff;padding:3px}
+.nav .sp{flex:1}
+.nav a.l{color:#dce6fb;text-decoration:none;font-size:15px;padding:10px 4px}
+.nav a.l:hover,.nav a.l:focus-visible{color:#fff;text-decoration:underline}
+.idioma{border:1px solid #ffffff66;border-radius:999px;padding:6px 12px!important}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(38px,5.4vw,60px);color:#fff}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#dbe5fc;max-width:34ch;margin:18px 0 26px}
+.estado{display:inline-block;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:12px;padding:12px 16px;font-size:16px}
+.estado b{font-weight:600}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.w{background:#fff;color:var(--azul-h)}
+.btn.o{border:1px solid #ffffffa0;color:#fff}
+.btn:focus-visible{outline:3px solid #ffe28a;outline-offset:2px}
+.pieza{margin:0;justify-self:center}
+.funda{position:relative;width:min(340px,82vw);padding:14px;border-radius:22px;background:linear-gradient(160deg,#ffffff38,#ffffff10);border:1px solid #ffffff55;box-shadow:0 30px 60px #06123a59;transform:rotate(2.5deg)}
+.funda img{display:block;width:100%;height:auto;border-radius:12px}
+.etiqueta{position:absolute;left:-16px;bottom:-18px;background:var(--verde);color:#fff;font:700 19px Barlow,system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 10px 22px #0005;transform:rotate(-4deg);white-space:nowrap}
+.nota-ej{display:block;text-align:center;color:#c9d6f7;font-size:13px;margin-top:22px}
+
+/* secciones */
+.band{padding-block:clamp(40px,6vw,80px)}
+.band h2{font-size:clamp(30px,3.6vw,42px)}
+.band .intro{color:var(--sub);max-width:60ch;margin:12px 0 0}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:34px}
+.tres h3{font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.tres h3 svg{flex:none;width:28px;height:28px;stroke:var(--azul);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tres ul{margin:0;padding-left:18px;color:var(--ink)}
+.tres li{margin:6px 0}
+.donde{background:var(--panel);border-block:1px solid var(--line)}
+.filas{margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.fila{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.fila b{font-family:Barlow,system-ui,sans-serif;font-size:21px;font-weight:600}
+.fila span{color:var(--sub)}
+.chip{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;background:light-dark(#E8EEFB,#26324D);color:var(--link)}
+.chip.ok{background:light-dark(#E3F4EA,#173326);color:light-dark(#18794E,#5FD09A)}
+.priv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.priv p{margin:12px 0 0}
+
+/* pie */
+footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--sub);font-size:15px}
+footer .wrap{display:grid;gap:8px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .funda{transform:rotate(1.5deg);width:min(300px,78vw);margin-top:8px}
+  .tres{grid-template-columns:minmax(0,1fr)}
+  .priv{grid-template-columns:minmax(0,1fr)}
+  .fila{grid-template-columns:minmax(0,1fr) auto}
+  .fila span{grid-column:1/-1;grid-row:2}
+  .nav .sp{display:none}
+}
+
+/* páginas de texto (privacidad) */
+.doc{max-width:46rem;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,18px) 64px}
+.doc h1{font-size:clamp(32px,4vw,44px)}
+.doc h2{font-size:24px;margin:2rem 0 .5rem}
+.doc .fecha{color:var(--sub);margin:.4rem 0 2rem}
+.doc hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
+.doc .saltos a{margin-right:1rem}

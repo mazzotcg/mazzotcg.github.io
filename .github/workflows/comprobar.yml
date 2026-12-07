@@ -1,0 +1,14 @@
+name: Comprobar la web
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enlaces e imágenes internos
+        run: python3 herramientas/comprobar_enlaces.py
