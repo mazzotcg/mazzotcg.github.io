@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mazzo_TCG</title>
+    <meta name="description" content="Tu colección, tus mazos y tus listas de Riftbound, One Piece y Magic, sincronizados con el móvil y la extensión." />
+    <!-- Versión web de Mazzo_TCG: se instala como app (Android, ordenador y iPhone con Safari → Compartir → Añadir a pantalla de inicio) -->
+    <link rel="manifest" href="/app/manifest.json" />
+    <meta name="theme-color" content="#18223A" />
+    <link rel="apple-touch-icon" href="/app/iconos/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mazzo_TCG" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script>
+      // GitHub Pages no sabe que /app/mazo/123 es una pantalla de la app: su 404.html nos manda aquí con ?ruta=…
+      // y se vuelve a poner la dirección buena antes de que arranque la app.
+      (function () {
+        var q = new URLSearchParams(location.search), r = q.get('ruta');
+        if (r && r.indexOf('/app/') === 0) history.replaceState(null, '', r);
+      })();
+    </script>
+    <!-- Estilo recomendado por react-native-web: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html, body { height: 100%; background: #18223A; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* En el ordenador, la app no se estira a todo el ancho: columna centrada, cómoda de leer */
+      @media (min-width: 1000px) {
+        #root { max-width: 960px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 40px rgba(0, 0, 0, 0.35); }
+      }
+    </style>
+  <meta name="theme-color" content="#18223A">
+<meta name="description" content="Tu colección, tus mazos y tus listas de Riftbound, One Piece y Magic, sincronizados con el móvil y la extensión.">
+<link rel="icon" href="/app/favicon.ico"/></head>
+  <body>
+    <noscript>Mazzo_TCG necesita JavaScript activado.</noscript>
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/app/_expo/static/js/web/__common-1fce7e1d438dabe52f56f34bd480b96f.js" defer></script><script src="/app/_expo/static/js/web/entry-eaae975b8e57a03580a81a9252e28074.js" defer></script>
+</body>
+</html>

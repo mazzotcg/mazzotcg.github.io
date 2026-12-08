@@ -1,3 +1,11 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mazzo_TCG — Página no encontrada</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/estilo.css"></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mazzo_TCG — Página no encontrada</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/estilo.css">
+<script>
+// La versión web de Mazzo_TCG está en /app/. Sus pantallas (/app/mazo/…) no son archivos: se vuelve a /app/ con la
+// dirección en ?ruta= y la app la recupera al arrancar (ver index.html de la app).
+(function () {
+  var p = location.pathname;
+  if (p.indexOf('/app/') === 0 && p !== '/app/') location.replace('/app/?ruta=' + encodeURIComponent(p + location.search + location.hash));
+})();
+</script></head>
 <body><main class="doc"><h1>Esta página no existe</h1><p>Vuelve a la <a href="/">página principal de Mazzo_TCG</a>.</p></main></body></html>
