@@ -15,6 +15,7 @@ Solo la web. El código de la app, la extensión y el servidor está en el repos
 | `index.html` | Portada en español |
 | `en/` | Portada en inglés |
 | `privacidad/` | Política de privacidad (es/en). La usan la Chrome Web Store y el inicio de sesión con Google: **no cambiar su dirección** |
+| `terminos/` | Condiciones de uso (es/en), con los avisos de Riot (Legal Jibber Jabber) y de Wizards (Fan Content Policy). La pide Riot para la clave de Riftbound: **no cambiar su dirección** |
 | `assets/` | Estilos (`estilo.css`), icono, capturas y tipografía Barlow Semi Condensed (licencia OFL en `assets/OFL.txt`) |
 | `app/` | **Versión web de la app** (https://mazzotcg.github.io/app/). No se edita a mano: la construye el flujo «Web: construir la versión web» de `mazzo-tcg` (ver `docs/version-web.md` allí) |
 | `404.html` | Página de «no existe». Además manda las pantallas de la app (`/app/mazo/…`) a `/app/?ruta=…`, porque no son archivos |
